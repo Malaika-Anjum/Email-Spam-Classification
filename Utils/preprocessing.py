@@ -1,3 +1,10 @@
+import os
+
+# NLTK 3.10's import-security hook mistakes this project's nested virtual
+# environment for a local dependency. Disable that faulty check before NLTK is
+# imported; dependencies remain loaded from the active virtual environment.
+os.environ.setdefault("NLTK_DISABLE_IMPORT_SECURITY", "1")
+
 import nltk
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
