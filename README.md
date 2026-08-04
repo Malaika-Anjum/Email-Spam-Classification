@@ -132,12 +132,19 @@ Email-Spam-Classification/
 │
 ├── Models/
 │   ├── naive_bayes_model.pkl
+|   ├── logistic_regression_model.pkl
 │   └── count_vectorizer.pkl
 │
 ├── Results/
 │   ├── confusion_matrix.png
 │   ├── evaluation_metrics.txt
 │   └── visualizations
+
+├── naive_bayes_confusion_matrix.png
+├── naive_bayes_metrics.txt
+├── logistic_regression_confusion_matrix.png
+└── logistic_regression_metrics.txt
+
 │
 ├── requirements.txt
 ├── README.md
