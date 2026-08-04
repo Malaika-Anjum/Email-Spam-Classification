@@ -2,85 +2,102 @@
 
 ## Overview
 
-This project implements an Email Spam Classification system using Machine Learning. It automatically classifies an email or SMS message as **Spam** or **Ham (Not Spam)** using a labelled dataset.
+This project implements an Email Spam Classification system using Machine Learning. It automatically classifies an email or SMS message as **Spam** or **Ham (Not Spam)** using a labeled dataset from Kaggle.
 
-The project covers the full machine learning workflow: exploratory data analysis, text preprocessing, feature extraction, model training, evaluation, and prediction on new messages.
+The project demonstrates a complete Natural Language Processing (NLP) workflow, including exploratory data analysis, text preprocessing, feature extraction, model training, evaluation, and prediction on unseen messages.
 
 ---
 
 ## Dataset
 
+- **Source:** Kaggle
 - **Dataset:** Spam Email/SMS Dataset
 - **Total Records:** 5,572
 - **Features:**
   - **Category** – Target label (`spam` or `ham`)
   - **Message** – Email/SMS text
 
-The original dataset is available in `Dataset/spam.csv`; the cleaned version is stored in `Dataset/processed_spam.csv`.
+The original dataset is stored in:
+
+```text
+Dataset/spam.csv
+```
+
+The processed dataset is generated during preprocessing and saved as:
+
+```text
+Dataset/processed_spam.csv
+```
 
 ---
 
 ## Project Workflow
 
-1. Load and explore the dataset
-2. Clean and preprocess text messages
-3. Encode target labels
-4. Extract text features using Bag of Words (`CountVectorizer`)
-5. Split the data into training and testing sets
-6. Train a Multinomial Naive Bayes classifier
-7. Evaluate the model using classification metrics and a confusion matrix
-8. Save the trained model and vectorizer
-9. Classify new email or SMS messages
+1. Load the dataset
+2. Perform Exploratory Data Analysis (EDA)
+3. Clean and preprocess text messages
+4. Encode target labels
+5. Extract text features using Bag of Words (`CountVectorizer`)
+6. Split the dataset into training and testing sets
+7. Train a Multinomial Naive Bayes classifier
+8. Evaluate model performance
+9. Save the trained model and CountVectorizer
+10. Predict new email or SMS messages
 
 ---
 
 ## Text Preprocessing
 
-The following preprocessing techniques are applied:
+The preprocessing pipeline includes:
 
 - Convert text to lowercase
 - Tokenize text
 - Remove non-alphanumeric tokens
 - Remove English stopwords
-- Apply Porter stemming
+- Apply Porter Stemming
 
-The reusable preprocessing function is available in `Utils/preprocessing.py`.
-
----
-
-## Machine Learning Algorithm
-
-**Model Used**
-
-- Multinomial Naive Bayes
-
-**Reason**
-
-Multinomial Naive Bayes is a fast and effective algorithm for text classification, particularly when messages are represented using Bag of Words features.
+These preprocessing steps prepare the text for feature extraction and improve the overall performance of the machine learning model.
 
 ---
 
 ## Feature Extraction
 
-Cleaned messages are converted to numerical vectors using:
+The cleaned text is transformed into numerical features using:
 
-- CountVectorizer (Bag of Words)
+- **CountVectorizer (Bag of Words)**
 
-This representation enables the classifier to process text as numerical input.
+This converts every message into a numerical vector that can be processed by machine learning algorithms.
 
 ---
 
-## Evaluation Metrics
+## Machine Learning Algorithm
 
-The saved model was evaluated using:
+### Model
 
-- Accuracy: **97.09%**
-- Precision: **83.97%**
-- Recall: **96.32%**
-- F1 Score: **89.73%**
+- Multinomial Naive Bayes
+
+### Why Naive Bayes?
+
+Multinomial Naive Bayes is widely used for text classification because it is:
+
+- Fast
+- Memory efficient
+- Simple to implement
+- Highly effective for Bag of Words representations
+
+---
+
+## Model Evaluation
+
+The model is evaluated using the following metrics:
+
+- Accuracy
+- Precision
+- Recall
+- F1 Score
 - Confusion Matrix
 
-The detailed metrics and visualizations are saved in `Results/`.
+Evaluation outputs and visualizations are available in the **Results** directory.
 
 ---
 
@@ -101,77 +118,103 @@ The detailed metrics and visualizations are saved in `Results/`.
 
 ```text
 Email-Spam-Classification/
-|
-|-- Dataset/
-|   |-- spam.csv
-|   `-- processed_spam.csv
-|
-|-- Notebook/
-|   |-- 01_EDA_and_Preprocessing.ipynb
-|   |-- 02_Naive_Bayes.ipynb
-|   `-- Email_Spam_Classification.ipynb
-|
-|-- Models/
-|   |-- count_vectorizer.pkl
-|   `-- naive_bayes_model.pkl
-|
-|-- Results/
-|   |-- evaluation_metrics.txt
-|   `-- confusion-matrix and evaluation plots
-|
-|-- Images/
-|   `-- exploratory data analysis charts
-|
-|-- Utils/
-|   |-- __init__.py
-|   `-- preprocessing.py
-|
-|-- test_model.py
-|-- requirements.txt
-|-- README.md
-`-- .gitignore
+│
+├── Dataset/
+│   ├── spam.csv
+│   └── processed_spam.csv
+│
+├── Notebook/
+│   ├── 01_EDA_and_Preprocessing.ipynb
+│   ├── 02_Naive_Bayes.ipynb
+│   ├── 03_Logistic_Regression.ipynb
+│   ├── 04_SVM.ipynb
+│   └── 05_Model_Comparison.ipynb
+│
+├── Models/
+│   ├── naive_bayes_model.pkl
+│   └── count_vectorizer.pkl
+│
+├── Results/
+│   ├── confusion_matrix.png
+│   ├── evaluation_metrics.txt
+│   └── visualizations
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
 
 ---
 
 ## Installation
 
-Create and activate a virtual environment:
+Clone the repository:
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```bash
+git clone https://github.com/<your-username>/Email-Spam-Classification.git
+```
+
+Move into the project directory:
+
+```bash
+cd Email-Spam-Classification
 ```
 
 Install the required packages:
 
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
-Download the required NLTK resources once:
+Download the required NLTK resources:
 
-```powershell
-python -c "import nltk; nltk.download('punkt_tab'); nltk.download('stopwords')"
+```python
+import nltk
+
+nltk.download("punkt")
+nltk.download("stopwords")
 ```
 
 ---
 
-## Run a Prediction
+## Running the Project
 
-From the project root, run:
+1. Open Jupyter Notebook.
 
-```powershell
-python test_model.py
+2. Execute the notebooks in the following order:
+
+```
+01_EDA_and_Preprocessing.ipynb
+↓
+02_Naive_Bayes.ipynb
+↓
+03_Logistic_Regression.ipynb
+↓
+04_SVM.ipynb
+↓
+05_Model_Comparison.ipynb
 ```
 
-Enter an email or SMS message when prompted. The script loads the saved artifacts from `Models/` and prints either `Spam` or `Ham (Not Spam)`.
+---
+
+## Results
+
+The project includes:
+
+- Exploratory Data Analysis
+- Text preprocessing pipeline
+- Bag of Words feature extraction
+- Machine learning model training
+- Performance evaluation
+- Prediction on unseen messages
+
+Performance metrics and generated visualizations are stored in the **Results** folder.
 
 ---
 
 ## Future Improvements
 
-- Compare multiple machine learning algorithms
+- Compare additional machine learning algorithms
 - Use TF-IDF feature extraction
 - Perform hyperparameter tuning
 - Build a web application using Flask or Streamlit
@@ -181,18 +224,19 @@ Enter an email or SMS message when prompted. The script loads the saved artifact
 
 ## Learning Outcomes
 
-This project demonstrates understanding of:
+This project demonstrates practical understanding of:
 
-- Data preprocessing
+- Exploratory Data Analysis (EDA)
+- Data Cleaning
 - Natural Language Processing (NLP)
-- Feature extraction
-- Machine learning model training
-- Model evaluation
-- Text classification using Python
+- Text Preprocessing
+- Feature Engineering
+- Machine Learning Model Training
+- Model Evaluation
+- Text Classification using Python
 
 ---
 
 ## Author
 
 **Malaika Anjum**
-Software Engineering Student | Aspiring AI & Machine Learning Engineer
